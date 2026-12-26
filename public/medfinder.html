@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medfinder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <script>
+        let myModule = angular.module("mouduleKuch", []);
+        let myController = myModule.controller("controllerKuch", function ($scope, $http) {
+            $scope.city;
+            $scope.doFetchAllStates = function () {
+                let url = "/fetch-distinct-states";
+                $http.get(url).then(function (resp) {
+                    //alert(JSON.stringify(resp.data))
+                    $scope.jsonArrayStates = resp.data;
+                }, function (err) {
+                    alert(err);
+                });
+            }
+            //--------------------------------------
+            $scope.doFetchAllMed = function () {
+                let url = "/fetch-distinct-med?citykuch=" + $scope.city;
+                $http.get(url).then(function (resp) {
+                    //alert(JSON.stringify(resp.data))
+                    $scope.jsonArrayMed = resp.data;
+                }, function (err) {
+                    alert(JSON.stringify(err));
+                });
+            }
+            $scope.ShowMedDetails = function () {
+             let url = "/fetch-allmed?medkuch=" + $scope.med;
+              $http.get(url).then(function (resp) {
+             $scope.jsonArrayMedDetails= resp.data;
+                    alert(JSON.stringify(err));
+                });
+            }
+
+        })
+    </script>
+</head>
+
+<body ng-app="mouduleKuch" ng-controller="controllerKuch" ng-init="doFetchAllStates();">
+    <div style="width:100%; height: 50px; background-color:antiquewhite; align-items: center;">
+        <center>
+            <h1>Find My Medicine</h1>
+        </center>
+    </div>
+    <div style="padding: 30px; float: left;">
+        <label for="exampleDataList" class="form-label">
+            <h5>Choose State</h5>
+        </label>
+        <input style=" width:500px" class="form-control" list="datalistOptions" ng-model="city" id="city"
+            placeholder="Type to search..." ng-change="doFetchAllMed()">
+        <datalist id="datalistOptions">
+            <option ng-repeat="obj in jsonArrayStates" value="{{obj.city}}"></option>
+        </datalist>
+    </div>
+    <div style="padding: 30px; float:left; width: 500px; margin-top:0px;">
+        <label for="exampleDataList" class="form-label">
+            <h5>Choose Medicine</h5>
+        </label>
+        <input style=" width:500px" class="form-control" ng-model="med" list="medlists" placeholder="Type to search">
+        <datalist id="medlists">
+            <option ng-repeat="obj in jsonArrayMed" value="{{obj.medname}}"></option>
+        </datalist>
+    </div>
+    <div style="width:400px; float:right;padding-right: 20px; margin-top: 40px;" class="col-md-4">
+          <br />
+          <input type="button" class="form-control btn btn-outline-success" aria-describedby="emailHelp" value="Search Medicines" ng-click="ShowMedDetails()"/>
+        </div>
+      </div>
+    <p><br /><br /></p>
+    <div class="container" style="clear: both;">
+        <div class="row">
+            <div class="col-md-3" ng-repeat="obj in jsonArrayMedDetails">
+                <div class="card" style="width: 18rem">
+                    <img src="{{obj.picurl}}" class="card-img-top" height="180" style="background-size: contain"
+                        alt="..." />
+                    <div class="card-body">
+                        <h5 class="card-title">Medicine Details</h5>
+                        <p class="card-text">Medicine name:{{obj.medname}}</p>
+                        <p class="card-text">Expity Date:{{obj.expdate}}</p>
+                        <p class="card-text">Company:{{obj.company}}</p>
+                        <p class="card-text">Packing:{{obj.packing}}</p>
+                        <p class="card-text">Quantity:{{obj.qty}}</p>
+                        <p class="card-text">Info:{{obj.info}}</p>
+                        <hr />
+                        <div class="text-center">
+                            <a href="#" class="btn btn-primary" ng-click="doShowDetails(obj)" data-bs-toggle="modal"
+                                data-bs-target="#modalDonorDetail">Donor Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="modal fade" id="modalDonorDetail" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Donor Details</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    EmailId:{{DonorObj.emailid}}<br>
+                    Mobile No:{{DonorObj.mobile}}<br>
+                    Name:{{DonorObj.name}}<br>
+                    State:{{DonorObj.state}}<br>
+                    City:{{DonorObj.city}}<br>
+                    Address:{{DonorObj.address}}<br>
+                    Pincode:{{DonorObj.pincode}}<br>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-outline-success" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

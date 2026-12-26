@@ -1,0 +1,92 @@
+<html>
+<title>Ngo registration</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+<script>
+    function doShowPrev(fileCtrl, prev) {
+
+        const file = fileCtrl.files[0];
+
+        if (file) {
+            prev.src = URL.createObjectURL(file);
+        }
+    }
+</script>
+
+<body style="background-color:rgb(206, 231, 157);">
+    
+
+    <div style="width:100%; height: 50px; background-color:antiquewhite; align-items: center;">
+        <center>
+            <h1>Ngo registration</h1>
+        </center>
+    </div>
+    <form method="post" action="/Ngo-reg" enctype="multipart/form-data">
+        <div style="float: left; padding:10; height: 600; margin-left:8; background-color:beige;">
+            <center>
+                <h3>Proof Image:</h3>
+            </center>
+            <br><br>
+            <input type="file" name="proofimg" id="proofimg" onchange="doShowPrev(this,prev2)">
+            <br><br>
+            <img src="" id="prev2" alt="" width="300" height="300">
+        </div>
+
+
+        <div
+            style="float: left; background-color: rgb(104, 191, 181); width:1180; margin-left:4; padding:20; height: 600;">
+            <div style="background-color:red;">
+                <div class="mb-3" style="width: 850; float:left;" style="background-color: blue;">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <input type="email" id="txtEmailavailmed" class="form-control" name="txtEmailngo"
+                        class="txtEmailavail" aria-describedby="emailHelp">
+                </div>
+            </div>
+            <div class="mb-3" style="width: 500;">
+                <div for="exampleInputPassword1" class="form-label">Ngo Name</div>
+                <input type="text" class="form-control" name="txtngoname" id="txtngoname">
+            </div>
+            <div class="mb-3" style="width: 300; float: right; margin-top: -80; margin-right: 80;">
+                <div for="exampleInputPassword1" class="form-label">Reg No</div>
+                <input type="text" class="form-control" name="txtregno" id="txtregno">
+            </div>
+            <div class="mb-3" style="width: 500;">
+                <div for="exampleInputPassword1" class="form-label">Website Name</div>
+                <input type="text" class="form-control" name="txtwebname" id="txtwebname">
+            </div>
+            <div class="mb-3" style="width: 300; float: right; margin-top: -80; margin-right: 80;">
+                <div for="exampleInputPassword1" class="form-label">Since</div>
+                <input type="date" class="form-control" name="since" id="since">
+            </div>
+            <div class="mb-3" style="width: 500;">
+                <div for="exampleInputPassword1" class="form-label">Chair person</div>
+                <input type="text" class="form-control" id="txtchair" name="txtchair">
+            </div>
+            <div class="mb-3" style="width: 500; float: right; margin-top: -80; margin-right: 80;">
+                <div for="exampleInputPassword1" class="form-label">Ngo profiles/works</div>
+                <input type="text" class="form-control" name="txtworks" id="txtworks">
+            </div>
+            <div class="mb-3" style="width: 500;">
+                <div for="exampleInputPassword1" class="form-label">registration office</div>
+                <input type="text" class="form-control" id="txtregoffice" name="txtregoffice">
+            </div>
+            <div class="mb-3" style="width: 500; float: right; margin-top: -80; margin-right: 80;">
+                <div for="exampleInputPassword1" class="form-label">City</div>
+                <input type="text" class="form-control" name="txtcity" id="txtcity">
+            </div>
+            <div class="mb-3" style="width: 500;">
+                <div for="exampleInputPassword1" class="form-label">contact no</div>
+                <input type="text" class="form-control" id="txtno" name="txtno">
+            </div>
+            <center>
+                <button type="submit" formaction="/Ngo-reg" class="btn btn-primary">Register</button>
+            </center>
+        </div>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dash</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+<script>
+    let mymodule = angular.module("modulekuch", []);
+    let myController = mymodule.controller("controllerkuch", function ($scope, $http) {
+        $scope.email;
+        $scope.email2;
+        $scope.txtEmailSettings;
+        $scope.txtOldPwd;
+        $scope.txtNewPwd;
+
+         $scope.updatePassword = function () {
+                let url = "/update-password?emailKuch=" + $scope.txtEmailSettings +
+                    "&oldPwdKuch=" + $scope.txtOldPwd +
+                    "&newPwdKuch=" + $scope.txtNewPwd;
+
+                $http.get(url).then(function (resp) {
+                    alert(resp.data);
+                }, function (err) {
+                    alert(err.data);
+                });
+            }
+
+        $scope.doShowMed = function () {
+            let url = "/fetch-med?email=" + $scope.email;
+            $http.get(url).then(function (resp) {
+                // alert(JSON.stringify(resp.data))
+                $scope.MedArray = resp.data;
+            }, function (err) {
+                alert(err);
+            });
+        }
+        //----------------------
+        $scope.doDeleteMed = function (picurl) {
+            //let url="/delete-med?url="+picurl+"&pwdKuch="+pwdValue;
+            let url = "/delete-med?url=" + picurl;
+            $http.get(url).then(function (resp) {
+                // alert(JSON.stringify(resp.data))
+                $scope.doShowMed();
+
+            }, function (err) {
+                alert(err);
+            });
+        }
+        //--------------
+        $scope.doShowEqp = function () {
+            let url = "/fetch-Eqp?email=" + $scope.email2;
+            $http.get(url).then(function (resp) {
+                // alert(JSON.stringify(resp.data))
+                $scope.EqpArray = resp.data;
+            }, function (err) {
+                alert(err);
+            });
+        }
+        //----------------------
+        $scope.doDeleteEqp = function (picurl) {
+            //let url="/delete-med?url="+picurl+"&pwdKuch="+pwdValue;
+            let url = "/delete-Eqp?url=" + picurl;
+            $http.get(url).then(function (resp) {
+                // alert(JSON.stringify(resp.data))
+                $scope.doShowEqp();
+
+            }, function (err) {
+                alert(err);
+            });
+        }
+    })
+</script>
+<script>
+    function setemail(){
+        document.getElementById("email").value = localStorage.getItem("activeuser");
+        document.getElementById("email").readOnly = true;
+        document.getElementById("email2").value = localStorage.getItem("activeuser");
+        document.getElementById("email2").readOnly = true;
+         document.getElementById("email3").value = localStorage.getItem("activeuser");
+        document.getElementById("email3").readOnly = true;
+    }
+</script>
+
+<body ng-app="modulekuch" ng-controller="controllerkuch" style=" background-color: rgb(104, 191, 181); padding: 30" onload="setemail()">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <center>
+        <a href="donarpf.html" style="float:left; padding:20px;"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&h=200&q=80" class="img-thumbnail rounded-circle" alt="Profile">
+                <center>profile</center>
+            </div>
+        </a>
+        <a href="avail-med.html" style="float:left; padding:20px;"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=200&h=200&q=80" class="img-thumbnail rounded-circle" alt="Avail Medicine">
+            <div style="width:200px;">
+                <center>Avail Medicine</center>
+            </div>
+        </a>
+        <a href="avail-eqp.html" style="float:left; padding:20px;"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=200&h=200&q=80" class="img-thumbnail rounded-circle" alt="Avail Equipment">
+            <div style="width:200px;">
+                <center>Avail Equipment</center>
+            </div>
+        </a>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#medmanager" style="float:left; padding:20px;"><img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=200&h=200&q=80" class="img-thumbnail rounded-circle" alt="Medicine Manager">
+            <div style="width:200px;">
+                <center>Medicine Manager</center>
+            </div>
+        </a>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#eqpmanager" style="float:left; padding:20px;"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=200&h=200&q=80" class="img-thumbnail rounded-circle" alt="Equipment Manager">
+                <center>Equipment Manager</center>
+            </div>
+        </a>
+        <a href="#" data-bs-toggle="modal" data-bs-target="#changepass" style="float:left; padding:20px;"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=200&h=200&q=80" class="img-thumbnail rounded-circle" alt="Settings">
+            <div style="width:200px;">
+                <center>Settings</center>
+            </div>
+        </a>
+        <a href="medfinder.html" style="float:left; padding:20px;"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=200&h=200&q=80" class="img-thumbnail rounded-circle" alt="Med Finder">
+            <div style="width:200px;">
+                <center>Med Finder</center>
+            </div>
+        </a>
+    </center>
+    <!-- Medicine Manager Modal -->
+<div class="modal fade" id="medmanager" tabindex="-1" aria-labelledby="medModalLabel" aria-hidden="true" onload="setemail()">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="medModalLabel">Medicine Dash</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">@</span>
+                    <input type="email" ng-model="email" id="email" class="form-control"
+                        placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
+                    <button class="btn btn-primary" type="button" ng-click="doShowMed();">Fetch</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-success table-striped">
+                        <thead>
+                            <tr>
+                                <th>Sr.No.</th>
+                                <th>Med</th>
+                                <th>Exp</th>
+                                <th>Company</th>
+                                <th>Qty</th>
+                                <th>Pic</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="obj in MedArray">
+                                <td>{{$index+1}}</td>
+                                <td>{{obj.medname}}</td>
+                                <td>{{obj.expdate}}</td>
+                                <td>{{obj.company}}</td>
+                                <td>{{obj.qty}}</td>
+                                <td><img ng-src="{{obj.picurl}}" width="50" height="50" alt=""></td>
+                                <td align="center"><a href="#" ng-click="doDeleteMed(obj.picurl);">Delete</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Equipment Manager Modal -->
+<div class="modal fade" id="eqpmanager" tabindex="-1" aria-labelledby="eqpModalLabel" aria-hidden="true" onload="setemail()">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="eqpModalLabel">Equipment Dash</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">@</span>
+                    <input type="email" ng-model="email2" id="email2" class="form-control"
+                        placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
+                    <button class="btn btn-primary" type="button" ng-click="doShowEqp();">Fetch</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-success table-striped">
+                        <thead>
+                            <tr>
+                                <th>Sr.No.</th>
+                                <th>Equipment</th>
+                                <th>Condition</th>
+                                <th>Type</th>
+                                <th>Pic1</th>
+                                <th>Pic2</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="obj in EqpArray">
+                                <td>{{$index+1}}</td>
+                                <td>{{obj.equipment}}</td>
+                                <td>{{obj.conditions}}</td>
+                                <td>{{obj.typ}}</td>
+                                <td><img ng-src="{{obj.pic1url}}" width="50" height="50" alt=""></td>
+                                <td><img ng-src="{{obj.pic12url}}" width="50" height="50" alt=""></td>
+                                <td align="center"><a href="#" ng-click="doDeleteEqp(obj.pic1url);">Delete</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="changepass" tabindex="-1" aria-labelledby="eqpModalLabel" aria-hidden="true" onload="setemail()">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="eqpModalLabel">Settings</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">@</span>
+                    <input type="email" ng-model="txtEmailSettings" id="email3" class="form-control"
+                        placeholder="Email" aria-label="Username" aria-describedby="basic-addon1">
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">~</span>
+                    <input type="password" ng-model="txtOldPwd" class="form-control"
+                        placeholder="Old Password" aria-label="Username" aria-describedby="basic-addon1">
+
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">~</span>
+                    <input type="password" ng-model="txtNewPwd" class="form-control " required
+                        placeholder="New Password" aria-label="Username" aria-describedby="basic-addon1">
+                </div>
+                <button class="btn btn-primary" type="button" ng-click="updatePassword();">Change Password</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>
